@@ -1,1 +1,1 @@
-{ "expo": { "name": "Portfolio", "slug": "portfolio", "version": "1.0.0", "platforms": ["web", "ios", "android"], "web": { "bundler": "metro", "output": "single" }, "experiments": { "baseUrl": "/portfolio" } } }
+{ "expo": { "name": "Portfolio", "slug": "portfolio", "version": "1.0.0", "platforms": ["web", "ios", "android"], "web": { "bundler": "metro", "output": "single" }, "experiments": { "baseUrl": "/Moaz-protfolio" } } }
