@@ -5,12 +5,12 @@ import { Platform, View } from 'react-native';
 // Off for reduced motion and where IntersectionObserver is missing: the content just shows.
 // While the opening loader is up (html[data-loading]) reveals wait for it, so the hero plays after the curtain opens.
 const CSS = `
-[data-rv]{transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+[data-rv]{transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
 [data-rv="0"]{opacity:0;transform:translate3d(0,32px,0)}
 [data-rv="0"][data-from="left"]{transform:translate3d(-40px,0,0)}
 [data-rv="0"][data-from="right"]{transform:translate3d(40px,0,0)}
 [data-rv="0"][data-from="scale"]{transform:scale(.92)}
-[data-rv="1"]{opacity:1;transform:none;will-change:auto}
+[data-rv="1"]{opacity:1;transform:none}
 `;
 const on = () => Platform.OS === 'web' && typeof IntersectionObserver !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
