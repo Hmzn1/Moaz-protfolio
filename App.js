@@ -221,7 +221,7 @@ export default function App() {
                 ))}
                 {SOCIAL.map(([label, path, href]) => <IconLink key={label} label={label} path={path} href={href} />)}
               </View>
-              <Btn solid label="Hire me" onPress={() => go('contact')} />
+              <Btn solid label="Let’s Work Together" onPress={() => go('contact')} />
             </>
           ) : (
             <Pressable accessibilityRole="button" accessibilityLabel={menu ? 'Close menu' : 'Open menu'} accessibilityState={{ expanded: menu }} onPress={() => setMenu(!menu)} style={({ focused }) => [s.burger, focused && s.focus]}>
@@ -252,13 +252,13 @@ export default function App() {
           <Frame>
           <View style={[s.container, wide && s.row, { gap: 48 }]}>
             <Reveal from="left" style={{ flex: 1, minWidth: 0 }}>
-              <Text style={s.hi}>Hi, I am</Text>
+              <Text style={s.hi}>Hi, I’m</Text>
               <Text style={s.name}>Moaz Amr Mohamed</Text>
-              <Text accessibilityRole="header" style={[s.role, !wide && { fontSize: 44, lineHeight: 50 }]}>Web developer</Text>
+              <Text accessibilityRole="header" style={[s.role, !wide && { fontSize: 44, lineHeight: 50 }]}>Full-Stack Web Developer</Text>
               <Text style={[s.body, { marginTop: 16, maxWidth: 480 }]}>{c.pitch}</Text>
               <View style={s.actions}>
-                <Btn solid label="Hire me" onPress={() => go('contact')} />
-                <Btn label="See my work" onPress={() => go('portfolio')} />
+                <Btn solid label="Let’s Work Together" onPress={() => go('contact')} />
+                <Btn label="View my work" onPress={() => go('portfolio')} />
               </View>
             </Reveal>
             <Reveal from="right" delay={150}><Duo ring bw={require('./imgs/moaz-bw.webp')} color={require('./imgs/moaz-color.webp')} width={wide ? 440 : Math.min(width - 84, 360)} /></Reveal>

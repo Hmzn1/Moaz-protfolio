@@ -1,8 +1,7 @@
 import { createElement as h, useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
-// Background music with one small toggle. Web only. Starts silent: the first click or key press anywhere
-// (except on the toggle) fades it in. The track is not loaded until then. If public/audio/ambient.mp3 is missing, renders nothing.
+// Background music with one small toggle. Web only. Starts silent and stays silent until the visitor presses the toggle. The track is not loaded until then. If public/audio/ambient.mp3 is missing, renders nothing.
 const SRC = 'audio/ambient.mp3';
 const KEY = 'ambient-muted';
 const VOLUME = 0.1;
@@ -73,11 +72,6 @@ export default function AmbientAudio() {
     if (!document.getElementById('ambient-style')) {
       const s = document.createElement('style'); s.id = 'ambient-style'; s.textContent = CSS; document.head.appendChild(s);
     }
-    const unlock = async (e) => {
-      if (e.target.closest?.('[data-audio-toggle]')) return;
-      if (await play()) { removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); }
-    };
-    if (store.get() !== '1') { addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); }
     const vis = () => {
       const a = audio.current;
       if (!a) return;
@@ -86,7 +80,6 @@ export default function AmbientAudio() {
     };
     document.addEventListener('visibilitychange', vis);
     return () => {
-      removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true);
       document.removeEventListener('visibilitychange', vis);
       cancelAnimationFrame(fade.current); audio.current?.pause();
     };
