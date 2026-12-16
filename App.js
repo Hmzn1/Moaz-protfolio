@@ -30,7 +30,7 @@ const t = {
 };
 const NAV_H = 68;
 
-const NAV = [['Home', 'home'], ['Services', 'services'], ['About me', 'about'], ['Portfolio', 'portfolio'], ['Contact me', 'contact']];
+const NAV = [['Home', 'home'], ['Portfolio', 'portfolio'], ['Services', 'services'], ['About me', 'about'], ['Contact me', 'contact']];
 const SHORT = { HTML5: 'HTML', CSS3: 'CSS', JavaScript: 'JS', 'Node.js': 'Node', 'Express.js': 'Exp', MongoDB: 'DB', JWT: 'JWT', 'Socket.io': 'IO', 'React Native': 'RN' };
 // Logo in the skill ring (inline SVG on web); other platforms and unknown skills keep the short text.
 // Brand colours for the logos (the one deliberate exception to the two-colour palette). Express, JWT and Socket.io are black in their brand, so they stay off-white.
@@ -127,7 +127,9 @@ const open = (href) => href && Linking.openURL(href);
 // Own component so typing re-renders only the form, not the whole page.
 function ContactForm({ wide }) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [copied, setCopied] = useState(false);
   const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }));
+  const copy = () => navigator.clipboard?.writeText('eng.moaz00@gmail.com').then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }).catch(() => {});
   const send = () => {
     const body = `${form.message}\n\n${form.name} (${form.email})`;
     open(`mailto:eng.moaz00@gmail.com?subject=${encodeURIComponent(form.subject || 'Hello Moaz')}&body=${encodeURIComponent(body)}`);
@@ -143,8 +145,10 @@ function ContactForm({ wide }) {
       <View style={{ height: 16 }} />
       <Field label="Message" multiline value={form.message} onChangeText={set('message')} />
       <View style={[s.actions, { justifyContent: 'center' }]}>
-        <Btn solid glow label="Send by email" onPress={send} />
-        {content.contact.filter((x) => x.label !== 'Email').map((x) => <Btn key={x.label} glow label={x.label} onPress={() => open(x.href)} />)}
+        {content.contact.filter((x) => x.label === 'WhatsApp').map((x) => <Btn key={x.label} solid glow label={x.label} onPress={() => open(x.href)} />)}
+        <Btn glow label="Send by email" onPress={send} />
+        {Platform.OS === 'web' && <Btn glow label={copied ? 'Copied!' : 'Copy email'} onPress={copy} />}
+        {content.contact.filter((x) => x.label === 'Instagram').map((x) => <Btn key={x.label} glow label={x.label} onPress={() => open(x.href)} />)}
       </View>
     </>
   );
@@ -266,6 +270,36 @@ export default function App() {
           </Frame>
         </View>
 
+        {/* Portfolio */}
+        <View onLayout={mark('portfolio')} style={s.section}>
+          <Frame>
+          <View style={s.container}>
+            <Head title="Portfolio" sub="Projects and certificates." />
+            <Reveal style={s.tabs}>
+              {['All', 'Websites', 'Certificates'].map((f) => (
+                <Pressable key={f} accessibilityRole="button" onPress={() => setFilter(f)} style={({ focused }) => [s.tab, filter === f && s.tabOn, focused && s.focus]}>
+                  <Text style={[s.tabText, filter === f && { color: t.navy }]}>{f}</Text>
+                </Pressable>
+              ))}
+            </Reveal>
+            <View style={s.wrap}>
+              {shown.map((x, i) => (
+                <Reveal key={x.title} delay={(i % 2) * 120} style={wide ? { width: '48%', flexGrow: 1 } : { width: '100%' }}>
+                <Pressable accessibilityRole={x.href || x.kind === 'Certificates' ? 'button' : undefined} accessibilityLabel={x.kind === 'Certificates' ? `View ${x.title} full size` : undefined} onPress={() => (x.kind === 'Certificates' ? setZoom(x.image) : open(x.href))} style={({ hovered }) => [s.card, { flex: 1, padding: 0, overflow: 'hidden' }, hovered && s.cardHot]}>
+                  {x.image ? <Pic src={x.image} alt={x.title} height={x.kind === 'Certificates' ? 360 : 220} fit={x.kind === 'Certificates' ? 'contain' : 'cover'} /> : <View style={[s.certTile]}><Text style={s.certTileText}>Certificate</Text></View>}
+                  <View style={{ padding: 24 }}>
+                    <Text style={s.kind}>{x.kind}</Text>
+                    <Text style={s.h3}>{x.title}</Text>
+                    <Text style={s.cardBody}>{x.text}</Text>
+                  </View>
+                </Pressable>
+                </Reveal>
+              ))}
+            </View>
+          </View>
+          </Frame>
+        </View>
+
         {/* Services */}
         <View onLayout={mark('services')} style={s.section}>
           <Frame>
@@ -332,41 +366,11 @@ export default function App() {
           </Frame>
         </View>
 
-        {/* Portfolio */}
-        <View onLayout={mark('portfolio')} style={s.section}>
-          <Frame>
-          <View style={s.container}>
-            <Head title="Portfolio" sub="Projects and certificates." />
-            <Reveal style={s.tabs}>
-              {['All', 'Websites', 'Certificates'].map((f) => (
-                <Pressable key={f} accessibilityRole="button" onPress={() => setFilter(f)} style={({ focused }) => [s.tab, filter === f && s.tabOn, focused && s.focus]}>
-                  <Text style={[s.tabText, filter === f && { color: t.navy }]}>{f}</Text>
-                </Pressable>
-              ))}
-            </Reveal>
-            <View style={s.wrap}>
-              {shown.map((x, i) => (
-                <Reveal key={x.title} delay={(i % 2) * 120} style={wide ? { width: '48%', flexGrow: 1 } : { width: '100%' }}>
-                <Pressable accessibilityRole={x.href || x.kind === 'Certificates' ? 'button' : undefined} accessibilityLabel={x.kind === 'Certificates' ? `View ${x.title} full size` : undefined} onPress={() => (x.kind === 'Certificates' ? setZoom(x.image) : open(x.href))} style={({ hovered }) => [s.card, { flex: 1, padding: 0, overflow: 'hidden' }, hovered && s.cardHot]}>
-                  {x.image ? <Pic src={x.image} alt={x.title} height={x.kind === 'Certificates' ? 360 : 220} fit={x.kind === 'Certificates' ? 'contain' : 'cover'} /> : <View style={[s.certTile]}><Text style={s.certTileText}>Certificate</Text></View>}
-                  <View style={{ padding: 24 }}>
-                    <Text style={s.kind}>{x.kind}</Text>
-                    <Text style={s.h3}>{x.title}</Text>
-                    <Text style={s.cardBody}>{x.text}</Text>
-                  </View>
-                </Pressable>
-                </Reveal>
-              ))}
-            </View>
-          </View>
-          </Frame>
-        </View>
-
         {/* Contact */}
         <View onLayout={mark('contact')} style={s.section}>
           <Frame>
           <View style={[s.container, { maxWidth: 760 }]}>
-            <Head title="Contact me" sub="Tell me what you need built. I reply to every message." />
+            <Head title="Contact me" sub="Tell me what you need built. I reply to every message. Or email me directly: eng.moaz00@gmail.com" />
             <Reveal delay={80}>
             <ContactForm wide={wide} />
             </Reveal>

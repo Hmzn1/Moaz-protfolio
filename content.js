@@ -8,10 +8,8 @@ export const content = {
     { title: 'Websites', text: 'Fast, responsive sites built to be understood in seconds.' },
     { title: 'Web apps', text: 'Interactive front ends that do one job well.' },
     { title: 'Back ends', text: 'APIs with Node.js, Express and MongoDB, secured with JWT.' },
-    { title: 'Real-time features', text: 'Live updates and chat with Socket.io.' },
-    { title: 'Mobile apps', text: 'Cross-platform apps with React Native.' },
     { title: 'Redesigns', text: 'Clean up an existing site without breaking what already works.' },
-  ], // placeholder wording: edit to match what you really offer
+  ],
   skills: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Socket.io', 'React Native'],
   projects: [
     { title: 'Cavo Kitchens', href: 'https://cavokitchen.com/', text: 'Business website for a custom kitchen design and installation company. Visitors explore previous projects, watch customer testimonials, and reach the team through multiple channels. Features: interactive project gallery, video testimonials, WhatsApp integration, social media integration.', image: require('./imgs/cavo.webp') },
